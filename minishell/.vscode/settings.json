@@ -1,0 +1,8 @@
+{
+    "files.associations": {
+        "minishell.h": "c",
+        "libft.h": "c",
+        "stdbool.h": "c",
+        "wait.h": "c"
+    }
+}

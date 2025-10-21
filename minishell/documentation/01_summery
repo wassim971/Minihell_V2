@@ -1,0 +1,315 @@
+/*Fonctions readline (libreadline)*/
+
+/*------------------*/
+
+readline(prompt)
+Affiche un prompt et lit une ligne avec édition (flèches, historique…).
+
+/*------------------*/
+
+add_history(line)
+Ajoute une ligne dans l’historique.
+
+/*------------------*/
+
+rl_clear_history()
+Vide l’historique.
+
+/*------------------*/
+
+rl_on_new_line()
+
+Signale à readline qu’on est sur une nouvelle ligne (utile après des signaux).
+
+/*------------------*/
+
+rl_replace_line(s, i)
+Remplace la ligne courante par s (édition en interne).
+
+/*------------------*/
+
+rl_redisplay()
+Réaffiche la ligne après une modification ou signal.
+
+-------------------------------------------------------------
+
+/*Fonctions d'entrée/sortie bas niveau (unistd.h / stdio.h)*/
+
+write(fd, buf, n)
+Écrit n octets de buf vers fd.
+
+read(fd, buf, n)
+Lit jusqu’à n octets depuis fd dans buf.
+
+printf(...)
+Affiche du texte formaté sur la sortie standard.
+
+/*------------------*/
+
+isatty(fd)
+Vérifie si fd est un terminal.
+
+ttyname(fd)
+Renvoie le nom du terminal pour fd.
+
+ttyslot()
+Renvoie l’index du terminal dans /dev/tty*.
+
+ioctl(fd, cmd, ...)
+Interface bas-niveau pour gérer un périphérique (ex: terminal).
+
+-------------------------------------------------------------
+
+/*Création de processus & synchronisation*/
+
+fork()
+Crée un nouveau processus (copie du père).
+
+wait(status)
+Attend qu’un fils termine.
+
+waitpid(pid, ...)
+Attend un fils précis.
+
+wait3, wait4
+Idem avec infos supplémentaires (ressources, etc.)
+
+exit(status)
+Termine le processus avec status.
+
+kill(pid, sig)
+Envoie un signal sig à un processus.
+
+-------------------------------------------------------------
+
+/*Gestion des signaux (signal.h)*/
+
+signal(sig, handler)
+Définit un gestionnaire de signal.
+
+sigaction(...)
+Gestion avancée des signaux (plus fiable que signal).
+
+sigemptyset(set)
+Initialise un ensemble de signaux vide.
+
+sigaddset(set, sig)
+Ajoute un signal à un ensemble.
+
+-------------------------------------------------------------
+
+/*Fonctions liées au shell / exec / environnement*/
+
+execve(path, argv, envp)
+Lance un binaire, remplaçant le processus courant.
+
+getenv("VAR")
+Récupère la valeur d’une variable d’environnement.
+
+getcwd(buf, size)
+Donne le chemin du répertoire courant.
+
+chdir(path)
+Change le répertoire courant.
+
+-------------------------------------------------------------
+
+/*Redirection et duplication des descripteurs (unistd.h)*/
+
+dup(fd)
+Duplique un descripteur de fichier.
+
+dup2(fd1, fd2)
+Redirige fd2 vers fd1.
+
+pipe(fds)
+Crée un tube entre fds[0] (lecture) et fds[1] (écriture).
+
+-------------------------------------------------------------
+
+/*Fichiers et répertoires (fcntl.h, dirent.h, sys/stat.h)*/
+
+open(path, flags)
+Ouvre un fichier.
+
+close(fd)
+Ferme un descripteur.
+
+access(path, mode)
+Vérifie l’accessibilité d’un fichier.
+
+unlink(path)
+Supprime un fichier.
+
+stat, lstat, fstat
+Récupère les infos d’un fichier (inode, type…).
+
+opendir(path)
+Ouvre un répertoire.
+
+readdir(dir)
+Lit une entrée dans un répertoire.
+
+closedir(dir)
+Ferme un répertoire.
+
+-------------------------------------------------------------
+
+/*Termcap / gestion du terminal (termcap.h / termios.h)*/
+
+tcgetattr(fd, termios*)
+Récupère les attributs du terminal.
+
+tcsetattr(fd, opt, termios*)
+Définit les attributs.
+
+tgetent(buf, term)
+Charge les capacités du terminal.
+
+tgetflag(capname)
+Récupère un flag booléen.
+
+tgetnum(capname)
+Récupère une valeur numérique.
+
+tgetstr(capname, area)
+Récupère une chaîne de capacité.
+
+tgoto(cap, col, row)
+Curseur vers col/row.
+
+tputs(str, affcnt, putc)
+Affiche une string avec gestion du terminal.
+
+----------------------------------------------------------------
+
+# 🐚 Minishell – Fiche Mémo des Fonctions C Utiles
+
+---
+
+## 📥 readline (libreadline)
+
+| Fonction                 | Description |
+|--------------------------|-------------|
+| `readline(prompt)`       | Lit une ligne depuis l'entrée standard avec prompt et édition. |
+| `add_history(line)`      | Ajoute `line` à l'historique. |
+| `rl_clear_history()`     | Supprime tout l'historique. |
+| `rl_on_new_line()`       | Prépare readline à une nouvelle ligne. |
+| `rl_replace_line(s, i)`  | Remplace la ligne courante par `s`. |
+| `rl_redisplay()`         | Réaffiche la ligne courante. |
+
+---
+
+## 💬 Entrée / Sortie (stdio.h, unistd.h)
+
+| Fonction          | Description |
+|-------------------|-------------|
+| `printf(...)`      | Affiche un message formaté. |
+| `write(fd, buf, n)`| Écrit `n` octets de `buf` dans `fd`. |
+| `read(fd, buf, n)` | Lit jusqu’à `n` octets dans `buf` depuis `fd`. |
+
+---
+
+## 📁 Fichiers & Répertoires
+
+| Fonction           | Description |
+|--------------------|-------------|
+| `open(path, flags)` | Ouvre un fichier. |
+| `close(fd)`         | Ferme un fichier. |
+| `access(path, mode)`| Vérifie permissions. |
+| `unlink(path)`      | Supprime un fichier. |
+| `stat`, `lstat`, `fstat` | Infos sur un fichier. |
+| `opendir(path)`     | Ouvre un répertoire. |
+| `readdir(dir)`      | Lit le contenu d’un répertoire. |
+| `closedir(dir)`     | Ferme un répertoire. |
+
+---
+
+## 🔁 Processus
+
+| Fonction        | Description |
+|------------------|-------------|
+| `fork()`           | Crée un processus fils. |
+| `execve(p, a, e)`  | Exécute un programme (remplace le processus courant). |
+| `wait(status)`     | Attend un fils. |
+| `waitpid(pid, ...)`| Attend un PID spécifique. |
+| `wait3`, `wait4`   | Attendent avec infos supplémentaires. |
+| `exit(status)`     | Termine le programme. |
+| `kill(pid, sig)`   | Envoie un signal. |
+
+---
+
+## 📶 Signaux
+
+| Fonction             | Description |
+|----------------------|-------------|
+| `signal(sig, h)`         | Définit une action pour un signal. |
+| `sigaction(...)`         | Plus fiable que `signal()`. |
+| `sigemptyset(set)`       | Vide un ensemble de signaux. |
+| `sigaddset(set, sig)`    | Ajoute un signal à un ensemble. |
+
+---
+
+## 🧠 Mémoire (stdlib.h)
+
+| Fonction       | Description |
+|----------------|-------------|
+| `malloc(size)`  | Alloue de la mémoire. |
+| `free(ptr)`     | Libère la mémoire. |
+
+---
+
+## 🌍 Environnement & Shell
+
+| Fonction            | Description |
+|---------------------|-------------|
+| `getenv("VAR")`     | Renvoie la valeur d’une variable d’environnement. |
+| `getcwd(buf, size)` | Donne le répertoire courant. |
+| `chdir(path)`       | Change de répertoire. |
+
+---
+
+## 🔄 Redirections & Pipe
+
+| Fonction       | Description |
+|----------------|-------------|
+| `dup(fd)`       | Duplique un descripteur. |
+| `dup2(fd1, fd2)`| Remplace `fd2` par `fd1`. |
+| `pipe(fd[2])`   | Crée un tube (pipe) entre deux processus. |
+
+---
+
+## 🖥 Terminal / Termcap
+
+| Fonction              | Description |
+|-----------------------|-------------|
+| `tcgetattr(fd, *term)`| Récupère les attributs du terminal. |
+| `tcsetattr(fd, opt, *term)` | Modifie les attributs. |
+| `tgetent(buf, term)`  | Initialise les capacités du terminal. |
+| `tgetflag(cap)`       | Vérifie un flag terminal. |
+| `tgetnum(cap)`        | Renvoie une valeur numérique. |
+| `tgetstr(cap, area)`  | Renvoie une string de capacité. |
+| `tgoto(cap, col, row)`| Déplace le curseur. |
+| `tputs(str, affcnt, putc)` | Affiche une string. |
+
+---
+
+## ⚠️ Gestion des erreurs
+
+| Fonction        | Description |
+|------------------|-------------|
+| `perror(msg)`     | Affiche une erreur liée à `errno`. |
+| `strerror(errno)` | Renvoie une string décrivant l'erreur. |
+
+---
+
+## 🧪 Divers
+
+| Fonction      | Description |
+|---------------|-------------|
+| `isatty(fd)`   | Vérifie si `fd` est un terminal. |
+| `ttyname(fd)`  | Donne le nom du terminal. |
+| `ttyslot()`    | Renvoie l'index du terminal. |
+| `ioctl(...)`   | Manipule le terminal de bas niveau. |
+
+---

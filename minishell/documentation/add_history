@@ -1,0 +1,7 @@
+ void add_history (const char *string)
+ 
+       Place string at the end of the history list.  The associated data
+       field (if any) is set to NULL.  If the maximum number of history
+       entries has been set using stifle_history(), and the new number of
+       history entries would exceed that maximum, the oldest history
+       entry is removed.

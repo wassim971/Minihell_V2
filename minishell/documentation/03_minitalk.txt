@@ -1,0 +1,23 @@
+Minitalk
+
+le projet comporte un programme de communication sous 
+ la forme d’un client et d’un serveur.
+
+/*------------------*/
+
+signal Gestion de signaux ANSI C
+
+/*#include <signal.h>
+typedef void (*sighandler_t)(int);*/
+
+signal() installe le gestionnaire handler pour le signal signum handler peut être SIG_IGN,
+SIG_DFL ou l 'adresse d' une fonction définie par le programmeur
+ (un « gestionnaire de signal »)
+
+* SIG_IGN : le signal est ignoré;
+* IG_DFL : l action par défaut associé à ce signal est entreprise;
+
+() renvoie la valeur précédente du gestionnaire de signaux,
+ou SIG_ERR en cas d erreur;
+
+/*------------------*/

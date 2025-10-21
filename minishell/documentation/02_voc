@@ -1,0 +1,44 @@
+## VOCABULARY
+
+/*Shell*/ : Un shell en informatique est un programme qui reçoit des commandes informatiques données par un utilisateur à partir de son clavier pour les envoyer au système d'exploitation qui se chargera de les exécuter.
+Le shell est une interface système qui permet à l'utilisateur d'interagir avec le système d'exploitation en saisissant des commandes en ligne de commande.
+Il peut également être utilisé pour automatiser des tâches répétitives grâce à des scripts.
+
+
+/*Synthaxe abstraite*/ : Est d'une structure de données représente les types qui définissent ces données sans forcément leur assigner une représentation ou un codage précis. Elle sert en particulier à la représentation du code source des langages de programmation, et est généralement stockée dans un arbre syntaxique abstrait.
+
+
+/*Synthaxe contraite*/ : Inclut l'information indiquant comment sont représentées les données.
+
+
+/*TTD*/ : Test-Driven Development - Le développement piloté par les tests est une approche de développement logiciel dans laquelle les tests sont écrits avant le code réel. Cela implique un cycle répétitif d'écriture d'un test, d'implémentation du code pour réussir le test, puis de refactorisation du code pour améliorer sa structure. Cette méthode garantit que le code est fiable et maintenable, car elle encourage l’écriture de tests qui pilotent la conception et la mise en œuvre du logiciel.
+
+
+/*SCL*/ : Structured Control Language est un langage de programmation utilisé pour configurer des contrôleurs logiques programmables (PLC). Il est basé sur des méthodologies de programmation orientées objet, notamment C. 
+SCL est un langage de programmation de haut niveau structuré en blocs et ressemblant syntaxiquement à Pascal.
+
+
+/*shebang*/ : The term "sh bin" refers to the use of the #!/bin/sh shebang line in shell scripts, which tells the operating system to use the Bourne shell or a compatible shell to execute the script.
+This shebang line is crucial for ensuring that the script is interpreted correctly by the system.
+
+The /bin/sh path is often a symbolic link to a specific shell implementation, such as dash on many Linux distributions, which is a lightweight and POSIX-compliant shell.
+This means that the actual shell used can vary depending on the system configuration.
+
+In contrast, #!/bin/bash explicitly instructs the system to use the Bash shell, which offers more advanced features and is not always available on all systems.
+For example, some minimal environments like Alpine Linux may not have Bash installed by default, making #!/bin/sh a more reliable choice for portability.
+
+When writing scripts, it is important to consider the target environment. Using #!/bin/sh ensures that the script adheres to the POSIX standard, making it more likely to work across different systems.
+However, if the script requires features specific to Bash, then #!/bin/bash would be necessary.
+
+In summary, the #!/bin/sh shebang line is used to specify the interpreter for a shell script, ensuring compatibility and portability across different systems.
+The actual shell implementation can vary, but it is typically a POSIX-compliant shell like dash.
+
+/*POSIX standard*/ : which stands for /*Portable Operating System Interface*/, is a family of standards specified by the IEEE Computer Society to maintain compatibility between operating systems. It defines application programming interfaces (APIs), along with command line shells and utility interfaces, for software compatibility with variants of Unix and other operating systems.
+The standard was originally developed to ease the portability of applications across different Unix flavors and has since expanded to include various other operating systems.
+The latest version of the standard is IEEE Std 1003.1-2024, published in 2024.
+
+
+/*API*/ : /*Application Programming Interface*/, refers to a set of rules, protocols, and tools that allow different software applications to communicate with each other.
+It acts as a mediator, enabling programs to exchange data and functionality without needing to know the internal workings of each other.
+APIs can be implemented in various forms, such as web services, libraries, or frameworks, and they often define how requests should be structured and how responses should be formatted.
+They are widely used in modern software development to promote interoperability, scalability, and efficiency.

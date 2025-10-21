@@ -1,0 +1,30 @@
+readline - get a line from a user with editing
+
+#include <stdio.h>
+#include <readline/readline.h>
+#include <readline/history.h>
+
+
+char * 
+readline (const char *prompt);
+
+
+readline() will read a line from the terminal and return it
+using prompt as a prompt. If prompt is NULL or the empty string
+no prompt is issued.
+The line returned is allocated with malloc(3);
+the caller must free it when finished.  The line returned has the
+final newline removed, so only the text of the line remains.
+
+Return value:
+readline() returns the text of the line read. 
+A blank line returns the empty string.
+If EOF is encountered while reading a line, and the line is empty.
+If an EOF is read with a non-empty line, it is treated as a newline.
+
+EOF : end-of-file 
+ EOF represents the end of a file, serving as a marker that indicates 
+ there is no more data to be read. 
+ While it may seem straightforward, EOF plays an essential role in managing 
+ file operations, particularly in reading and writing files efficiently 
+ and safely.
